@@ -7,10 +7,13 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\AppointmentController;
 
 Route::get('/', function () {
-    return view('home');
+    return view('app');
 });
+
+Route::post('/appointment', [AppointmentController::class, 'store'])->name('appointment.store');
 
 Route::get('/patients', fn() => redirect()->route('patients.index'));
 
@@ -28,3 +31,6 @@ Route::get('/prescriptions/{admission}/create', [PrescriptionController::class, 
 Route::post('/prescriptions/{admission}', [PrescriptionController::class, 'store'])->name('prescriptions.store');
 Route::get('/prescriptions/{id}/edit', [PrescriptionController::class, 'edit'])->name('prescriptions.edit');
 Route::post('/prescriptions/{id}/add-medicine', [PrescriptionController::class, 'addMedicine'])->name('prescriptions.addMedicine');
+
+
+Route::get('/admin/appointments', [AppointmentController::class, 'index'])->name('admin.appointments');
